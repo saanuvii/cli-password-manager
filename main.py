@@ -14,6 +14,17 @@ def main():
             with open("passwords.txt", "a") as file:
                 file.write(f"{website},{password}\n")
             print("Password saved successfully!")
+
+        elif choice == '2':
+            try:
+                with open("passwords.txt", "r") as file:
+                    print("\n--- Saved Passwords ---")
+                    for line in file:
+                        website, password = line.strip().split(',')
+                        print(f"Website: {website} | Password: {password}")
+                    print("-----------------------")
+            except FileNotFoundError:
+                print("No passwords saved yet.")
             
         elif choice == '3':
             print("Goodbye!")
