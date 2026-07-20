@@ -7,7 +7,15 @@ def main():
         
         choice = input("Enter your choice: ")
         
-        if choice == '3':
+        if choice == '1':
+            website = input("Enter website: ")
+            password = input("Enter password: ")
+            
+            with open("passwords.txt", "a") as file:
+                file.write(f"{website},{password}\n")
+            print("Password saved successfully!")
+            
+        elif choice == '3':
             print("Goodbye!")
             break
         else:
